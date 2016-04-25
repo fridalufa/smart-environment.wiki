@@ -12,4 +12,6 @@ config.vm.synced_folder "../smart-environment", "/home/vagrant/smart-environment
 
 This assumes that you have cloned RIOT and the smart-environment project into the same base directory.
 
-Now run your vagrant machine with vagrant up, wait and ssh in. You can now cd into the smart-environment folder and compile the application using make!
+Now run your vagrant machine with vagrant up, wait and ssh in. You may encounter an error while trying to boot the machine for the first time. This is most likely caused by the missing "Oracle VM VirtualBox Extension Pack", which can be downloaded [here](https://www.virtualbox.org/wiki/Downloads).
+
+Once the machine is up and running, you can cd into the smart-environment folder and compile the application using make!
