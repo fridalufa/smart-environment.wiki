@@ -12,3 +12,9 @@ Welcome! This is the smartest project ever seen.
 - Gateway
 - Sensor readings and error detection
 - Visualisation
+
+## Roadmap
+
+- Get into RPL
+- Use virtual nodes for testing 
+- Send random generated data to one central node and present it in a beautiful, happy little way
