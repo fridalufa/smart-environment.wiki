@@ -29,7 +29,7 @@ Afterwards try to `make` the project again and don't forget to delete the export
 ### gpg-agent
 
 If you agree, that it is quite cumbersome to enter your GPG password multiple times on `make clean` or the initial `make all`, you can setup the `gpg-agent` to (temporarily) unlock the key and save you from entering the password over and over again.
-First of all install install some packages: `sudo apt-get install libpam-systemd gpg-agent`
+First of all install install some packages: `sudo apt-get install libpam-systemd gnupg-agent`
 Next add some configuration options to your gpg-agent configuration file, adjust them as you want:
 `echo -e "default-cache-ttl 18000\nmax-cache-ttl 86400\nignore-cache-for-signing" >> ~/.gnupg/gpg-agent.conf`
 
