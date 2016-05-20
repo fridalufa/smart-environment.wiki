@@ -25,3 +25,32 @@ gpg --import the_key.asc
 ```
 
 Afterwards try to `make` the project again and don't forget to delete the exported key file!
+
+### gpg-agent
+
+If you agree, that it is quite cumbersome to enter your GPG password multiple times on `make clean` or the initial `make all`, you can setup the `gpg-agent` to (temporarily) unlock the key and save you from entering the password over and over again.
+First of all install install some packages: `sudo apt-get install libpam-systemd gpg-agent`
+Next add some configuration options to your gpg-agent configuration file, adjust them as you want:
+`echo -e "default-cache-ttl 18000\nmax-cache-ttl 86400\nignore-cache-for-signing" >> ~/.gnupg/gpg-agent.conf`
+
+To start the daemon on login, you can setup the following systemd script.
+Create the folder for the script: `mkdir -p ~/.config/systemd/user`
+
+Edit the file `~/.config/systemd/user/gpg-agent.service` with an editor of your choice. Add the following contents to the file:
+
+```
+[Unit]
+Description=GnuPG private key agent
+IgnoreOnIsolate=true
+
+[Service]
+Type=forking
+ExecStart=/usr/bin/gpg-agent --daemon
+Restart=on-abort
+
+[Install]
+WantedBy=default.target
+```
+
+Now reboot your system (otherwise systemctl will fail). After the reboot change into the systemd config directory: `cd ~/.config/systemd/user/` and ask systemctl to register all services in that directory: `systemctl --user reenable *.service`. Now either reboot again or start the daemon manually with `systemctl --user start gpg-agent.service`.
+Now you can `make clean` with only a single password prompt.
