@@ -15,3 +15,13 @@ This assumes that you have cloned RIOT and the smart-environment project into th
 Now run your vagrant machine with vagrant up, wait and ssh in. You may encounter an error while trying to boot the machine for the first time. This is most likely caused by the missing "Oracle VM VirtualBox Extension Pack", which can be downloaded [here](https://www.virtualbox.org/wiki/Downloads).
 
 Once the machine is up and running, you can cd into the smart-environment folder and compile the application using make!
+
+## Compilation hints
+If you try to compile the code that has a dependency on the `microcoap` (or any package in the RIOT `pkg` directory) it is possible that compilation fails, with some gpg issues.
+While the exact reason is unknown, it seems that Git somehow attaches the GPG key of the host key (if set for git) to the git repository. As the `pkg` in fact are git clones and the assignment of git patches to make them RIOT compatible, There are git patches executed, that git might try to sign. To resolve this: Export your GPG keys (with private key) and make them available in your VM (e.g. temporarily store them in the RIOT-directory, that is shared with your VM). Then execute
+
+```
+gpg --import the_key.asc
+```
+
+Afterwards try to `make` the project again and don't forget to delete the exported key file!
