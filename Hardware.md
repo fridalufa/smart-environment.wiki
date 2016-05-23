@@ -5,8 +5,11 @@ This page collects some info about the provided hardware to ease the connection 
 Pinout:
 
 S1 - VCC
+
 S2 - NC
+
 U - NC
+
 G - GND
 
 ## Buttons
