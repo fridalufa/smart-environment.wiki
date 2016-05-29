@@ -1,0 +1,6 @@
+This contains some questions to clarify in the meeting tomorrow.
+
+- How should the bootstrapping of the system happen? I.e. should there be one fixed root node, which is specifically flashed that way? How do the other nodes know this route?
+- What is the general industry consensus on the way this should work: Is there one server that has a CoAP (post) endpoint to receive data or should each node function as a CoAP server and provide the data there via a GET API. The first one would require to create a RPL from each sensor node, whereas with the second approach there would only be one RPL tree.
+- Is there just one server or do we have to cater for multiple data receivers like different actors that do switching and other control operations based on the sensor data.
+- Which ways of visualization can we provide? One way would be to open the data up to the CoAP-HTTP-Gateway group. Another option would be to use a board with some 7-segment displays or a LED coding for a sensor value or an aggregate.
