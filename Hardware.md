@@ -6,9 +6,9 @@ Pinout:
 
 S1 - VCC
 
-S2 - NC
+S2 - Not Connected
 
-U - NC
+U - Not Connected
 
 G - GND
 
