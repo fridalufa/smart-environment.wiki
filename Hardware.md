@@ -14,7 +14,7 @@ G - GND
 
 ## Buttons
 
-Active High (button press => high pulse), to be verified by example.
+Active High (button press => high pulse on S1 or S2).
 
 ## Temperature-Sensor TMP006 / Generic I2C Device
 
