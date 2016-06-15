@@ -35,3 +35,12 @@ SCL - PA17
 GND - GND
 
 VCC - VCC
+
+## Fan control via PWM
+
+To control the fan via PWM, PA07 is used. Currently we use the following schematic to control the fan using a power MOSFET.
+There are some drawbacks in the schematic, mostly noticeable through a high pitch noise.
+
+![Fan Schematic](https://dl.dropboxusercontent.com/u/12835991/fan-schematic.png)
+
+To fix these issues, we should look into this document: [Fan Speed control](http://www.analog.com/library/analogDialogue/archives/38-02/fan_speed.pdf)
