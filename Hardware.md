@@ -12,6 +12,16 @@ U - Not Connected
 
 G - GND
 
+Pins used for traffic light actor:
+
+**Red LED**:    PB 23
+
+**Yellow LED**: PA 15
+
+**Green LED**:  PB 22
+
+
+
 ## Buttons
 
 Active High (button press => high pulse on S1 or S2).
